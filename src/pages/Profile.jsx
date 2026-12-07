@@ -40,7 +40,7 @@ const sectionTitleCls = "m-0 text-base font-bold tracking-[-0.01em] text-white";
 const labelCls = "mb-1.5 text-[13px] font-medium text-fg-secondary";
 const fieldBase =
   "w-full rounded-[10px] border border-white/[0.08] bg-[#070707] px-3.5 py-2.5 text-sm text-white outline-none " +
-  "transition-all duration-200 placeholder:text-[#4a4a4a] focus:border-white/25 focus:bg-[#0a0a0a] " +
+  "transition-all duration-200 placeholder:text-fg-muted focus:border-white/25 focus:bg-[#0a0a0a] " +
   "focus:shadow-[0_0_0_3px_rgba(105,48,195,0.15)]";
 const selectCls = `${fieldBase} cursor-pointer appearance-none bg-no-repeat bg-[position:right_14px_center] bg-[length:11px]`;
 const selectArrow =
@@ -52,7 +52,7 @@ const prefixGroupCls =
   "focus-within:shadow-[0_0_0_3px_rgba(105,48,195,0.15)]";
 const prefixIconCls = "flex items-center px-3 text-sm text-fg-muted";
 const prefixInputCls =
-  "w-full border-none bg-transparent py-2.5 pl-0 pr-3.5 text-sm text-white outline-none placeholder:text-[#4a4a4a]";
+  "w-full border-none bg-transparent py-2.5 pl-0 pr-3.5 text-sm text-white outline-none placeholder:text-fg-muted";
 
 const btnSolidCls =
   "cursor-pointer rounded-lg border border-white bg-white px-5 py-2 text-[13.5px] font-semibold text-black " +
@@ -97,6 +97,7 @@ const SettingRow = ({
     <label className="relative m-0 inline-flex cursor-pointer items-center">
       <input
         type="checkbox"
+        aria-label={title}
         className="peer sr-only"
         checked={checked}
         onChange={onChange}
@@ -107,7 +108,8 @@ const SettingRow = ({
           "after:absolute after:left-[2px] after:top-1/2 after:h-[13px] after:w-[13px] after:-translate-y-1/2 " +
           "after:rounded-full after:bg-[#a1a1a1] after:transition-all after:duration-150 after:content-[''] " +
           "peer-checked:border-white peer-checked:bg-white peer-checked:after:translate-x-[18px] " +
-          "peer-checked:after:bg-black peer-focus-visible:border-white/30"
+          "peer-checked:after:bg-black peer-focus-visible:outline peer-focus-visible:outline-2 " +
+          "peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-cyan"
         }
       />
     </label>
@@ -265,6 +267,8 @@ const Profile = () => {
               <img
                 src={avatar || defaultUser}
                 alt="Аватар"
+                width="76"
+                height="76"
                 className="h-full w-full object-cover"
               />
             </div>
@@ -450,12 +454,15 @@ const Profile = () => {
           <CardTopBar title={t("profile.contactsTitle")} />
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="flex flex-col">
-              <label className={labelCls}>{t("profile.telegram")}</label>
+              <label className={labelCls} htmlFor="telegramField">
+                {t("profile.telegram")}
+              </label>
               <div className={prefixGroupCls}>
                 <span className={prefixIconCls}>
                   <i className="bi bi-telegram"></i>
                 </span>
                 <input
+                  id="telegramField"
                   type="text"
                   className={prefixInputCls}
                   placeholder="@username"
@@ -473,12 +480,15 @@ const Profile = () => {
             </div>
 
             <div className="flex flex-col">
-              <label className={labelCls}>{t("profile.instagram")}</label>
+              <label className={labelCls} htmlFor="instagramField">
+                {t("profile.instagram")}
+              </label>
               <div className={prefixGroupCls}>
                 <span className={prefixIconCls}>
                   <i className="bi bi-instagram"></i>
                 </span>
                 <input
+                  id="instagramField"
                   type="text"
                   className={prefixInputCls}
                   placeholder="@username"
@@ -606,6 +616,10 @@ const Profile = () => {
                           <img
                             src={url}
                             alt={`Gallery item ${index}`}
+                            width="90"
+                            height="90"
+                            loading="lazy"
+                            decoding="async"
                             className="h-full w-full object-cover"
                           />
                           <button

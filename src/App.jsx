@@ -1,32 +1,29 @@
-import React, { useState, useEffect } from "react";
+import React, { Suspense, lazy, useState, useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { auth, db } from "./firebase.js";
 import { onAuthStateChanged } from "firebase/auth";
-import { doc, getDoc, updateDoc } from "firebase/firestore";
+import { doc, getDoc } from "firebase/firestore";
 import "./i18n.js";
 
-import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
-
 import Header from "./components/Header.jsx";
-import Footer from "./components/Footer.jsx"
+import Footer from "./components/Footer.jsx";
 
 import Main from "./pages/Main.jsx";
-import Auth from "./pages/Auth.jsx";
-import ResultOfTest from "./pages/ResultOfTest.jsx";
-import Roommates from "./pages/Roommates.jsx";
-import Profile from "./pages/Profile.jsx";
-import Test from "./pages/Test.jsx";
-import FAQ from "./pages/FAQ.jsx";
-import AboutUs from "./pages/AboutUs.jsx";
-import Chat from "./pages/Chat.jsx";
-import ResetPass from "./pages/ResetPass.jsx";
-import Author from "./pages/Author";
+
+const Auth = lazy(() => import("./pages/Auth.jsx"));
+const ResultOfTest = lazy(() => import("./pages/ResultOfTest.jsx"));
+const Roommates = lazy(() => import("./pages/Roommates.jsx"));
+const Profile = lazy(() => import("./pages/Profile.jsx"));
+const Test = lazy(() => import("./pages/Test.jsx"));
+const FAQ = lazy(() => import("./pages/FAQ.jsx"));
+const AboutUs = lazy(() => import("./pages/AboutUs.jsx"));
+const Chat = lazy(() => import("./pages/Chat.jsx"));
+const ResetPass = lazy(() => import("./pages/ResetPass.jsx"));
+const Author = lazy(() => import("./pages/Author"));
 
 import "./css/index.css";
 
 function App() {
-  const { t } = useTranslation();
   const location = useLocation();
 
   const hideHFRoutes = [
@@ -77,13 +74,17 @@ function App() {
     return () => unsubscribe();
   }, []);
 
-  if (loading) return null;
+  const authRequiredRoutes = ["/profile", "/roommates", "/chat"];
+  if (loading && authRequiredRoutes.includes(location.pathname.toLowerCase())) {
+    return null;
+  }
 
   return (
     <div className="App">
       {shouldShowHeader && <Header user={user} />}
 
-      <Routes>
+      <Suspense fallback={<div className="min-h-screen bg-page" />}>
+        <Routes>
         <Route path="/" element={<Main user={user} />} />
         <Route path="/author" element={<Author />} />
 
@@ -106,7 +107,8 @@ function App() {
         <Route path="/faq" element={<FAQ user={user} />} />
         <Route path="/aboutus" element={<AboutUs user={user} />} />
         <Route path="/chat" element={<Chat user={user} />} />
-      </Routes>
+        </Routes>
+      </Suspense>
 
      {shouldShowFooter && <Footer />}
     </div>

@@ -61,7 +61,7 @@ const FAQ = ({ user }) => {
               <span className="font-bold text-white">
                 {weather.temperature}°C
               </span>
-              <span className="text-[#6c757d]">
+              <span className="text-fg-muted">
                 | {t("rgr.weatherWind")}: {weather.windspeed}{" "}
                 {t("rgr.weatherSpeedUnit")}
               </span>
@@ -72,7 +72,8 @@ const FAQ = ({ user }) => {
             <i className="bi bi-search absolute left-[18px] top-1/2 -translate-y-1/2 text-fg-secondary"></i>
             <input
               type="text"
-              className="h-12 w-full rounded-xl border border-line bg-card pl-12 pr-5 text-white outline-none transition-colors duration-200 focus:border-line-focus"
+              aria-label={t("faq.searchPlaceholder", "Пошук запитання...")}
+              className="h-12 w-full rounded-xl border border-line bg-card pl-12 pr-5 text-white placeholder:text-fg-muted outline-none transition-colors duration-200 focus:border-line-focus"
               placeholder={t("faq.searchPlaceholder", "Пошук запитання...")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -105,7 +106,7 @@ const FAQ = ({ user }) => {
               </div>
 
               <div className="mb-6 rounded-2xl border border-line bg-card p-4">
-                <div className="mb-2 text-sm font-bold text-[#6c757d]">
+                <div className="mb-2 text-sm font-bold text-fg-secondary">
                   <i className="bi bi-youtube mr-2 text-[#dc3545]"></i>
                   {t("rgr.videoTitle")}
                 </div>
@@ -189,7 +190,7 @@ const FAQ = ({ user }) => {
                 <i className="bi bi-geo-alt mr-2 text-[#0d6efd]"></i>
                 {t("rgr.mapTitle")}
               </h3>
-              <p className="mb-4 text-sm text-[#6c757d]">{t("rgr.mapDesc")}</p>
+              <p className="mb-4 text-sm text-fg-muted">{t("rgr.mapDesc")}</p>
               <div className="h-[300px] overflow-hidden rounded-lg border border-line">
                 <iframe
                   title="Lviv Polytechnic Campus"

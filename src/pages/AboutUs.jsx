@@ -34,7 +34,7 @@ const AboutUs = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="px-4 py-12">
+    <main className="px-4 py-12">
       <div className="mx-auto w-full max-w-[1140px]">
         <div className="mb-12 text-center">
           <span className={sectionBadge}>{t("about.badge")}</span>
@@ -51,12 +51,16 @@ const AboutUs = () => {
                   <img
                     src={member.img}
                     alt={t(`about.team.${member.id}.name`)}
+                    width="90"
+                    height="90"
+                    loading="lazy"
+                    decoding="async"
                     className="mx-auto h-[90px] w-[90px] rounded-full border-2 border-line object-cover"
                   />
                 </div>
-                <h4 className="mb-1 text-base font-bold text-white">
+                <h2 className="mb-1 text-base font-bold text-white">
                   {t(`about.team.${member.id}.name`)}
-                </h4>
+                </h2>
                 <p className="m-0 text-[13px] text-accent-cyan">
                   {t(`about.team.${member.id}.role`)}
                 </p>
@@ -74,9 +78,9 @@ const AboutUs = () => {
             "bg-[image:radial-gradient(circle_at_50%_50%,rgba(105,48,195,0.15)_0%,rgba(18,18,18,1)_100%)]"
           }
         >
-          <h3 className="mb-4 text-[length:calc(1.3rem+0.6vw)] font-bold text-white xl:text-[1.75rem]">
+          <h2 className="mb-4 text-[length:calc(1.3rem+0.6vw)] font-bold text-white xl:text-[1.75rem]">
             {t("about.cta.title")}
-          </h3>
+          </h2>
           <button
             className="cursor-pointer rounded-lg border border-white bg-white px-6 py-2 text-sm font-semibold text-black transition-all duration-200 hover:-translate-y-px hover:border-[#e5e5e5] hover:bg-[#e5e5e5]"
             onClick={() => navigate("/test")}
@@ -85,7 +89,7 @@ const AboutUs = () => {
           </button>
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

@@ -16,7 +16,7 @@ const cardCls =
   "shadow-[0_20px_40px_-15px_rgba(0,0,0,0.7)]";
 const inputCls =
   "h-11 w-full rounded-lg border border-line bg-page px-3.5 text-sm text-white outline-none " +
-  "transition-colors duration-150 placeholder:text-[#525252] focus:border-line-focus";
+  "transition-colors duration-150 placeholder:text-fg-muted focus:border-line-focus";
 const submitCls =
   "h-11 w-full cursor-pointer rounded-lg border border-white bg-white text-sm font-semibold text-black " +
   "transition-all duration-200 hover:border-[#e5e5e5] hover:bg-[#e5e5e5]";

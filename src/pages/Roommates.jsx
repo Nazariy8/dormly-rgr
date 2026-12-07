@@ -396,7 +396,10 @@ const Roommates = ({ user }) => {
                                 >
                                   <img
                                     src={friend.avatar || defaultUser}
-                                    alt="avatar"
+                                    alt={`${friend.firstName} ${friend.lastName}`}
+                                    width="26"
+                                    height="26"
+                                    loading="lazy"
                                     className="mr-2 h-[26px] w-[26px] rounded-full object-cover"
                                   />
                                   <span className="text-sm font-semibold text-white">
@@ -423,7 +426,9 @@ const Roommates = ({ user }) => {
                           <div key={rm.id} className={tagPillCls}>
                             <img
                               src={rm.avatar || defaultUser}
-                              alt="avatar"
+                              alt={rm.firstName || "avatar"}
+                              width="20"
+                              height="20"
                               className="mr-2 h-5 w-5 rounded-full object-cover"
                             />
                             <span>{rm.firstName}</span>
@@ -659,7 +664,11 @@ const Roommates = ({ user }) => {
                     <article className="flex h-full flex-col rounded-2xl border border-line bg-card p-6 text-center transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-line-focus">
                       <img
                         src={candidate.avatar || defaultUser}
-                        alt="avatar"
+                        alt={`${candidate.firstName} ${candidate.lastName}`}
+                        width="80"
+                        height="80"
+                        loading="lazy"
+                        decoding="async"
                         className="mx-auto mb-3.5 h-20 w-20 rounded-full border border-line-focus object-cover"
                       />
                       <h2 className="mb-4 truncate text-base font-bold text-white">

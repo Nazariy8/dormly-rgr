@@ -1,0 +1,1 @@
+var e=`/assets/user-CmRSDv8f.jpg`;export{e as t};

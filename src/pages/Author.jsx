@@ -14,16 +14,19 @@ const Author = () => {
         <img
           src={avatarImg}
           alt="Author"
+          width="110"
+          height="110"
+          decoding="async"
           className="mx-auto mb-4 h-[110px] w-[110px] rounded-full border-2 border-line-focus object-cover"
         />
         <h1 className="mb-1 text-[length:calc(1.275rem+0.3vw)] font-bold text-white xl:text-2xl">
           {t("rgr.author-title")}
         </h1>
-        <p className="mb-4 text-sm font-semibold text-[#0d6efd]">
+        <p className="mb-4 text-sm font-semibold text-accent-cyan">
           {t("rgr.authorRole")}
         </p>
 
-        <p className="mb-6 text-sm leading-[1.6] text-[#6c757d]">
+        <p className="mb-6 text-sm leading-[1.6] text-fg-secondary">
           {t("rgr.authorBio")}
         </p>
 

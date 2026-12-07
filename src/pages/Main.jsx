@@ -116,9 +116,9 @@ const Main = ({ user }) => {
                 {t("hero.preview.avatar")}
               </div>
               <div className="grow">
-                <h4 className="m-0 text-2xl font-bold text-white">
+                <p className="m-0 text-2xl font-bold text-white">
                   {t("hero.preview.name")}
-                </h4>
+                </p>
                 <p className="m-0 text-sm text-fg-secondary">
                   {t("hero.preview.meta")}
                 </p>
@@ -188,9 +188,9 @@ const Main = ({ user }) => {
                       {t(`feedbacks.reviews.${id}.avatar`)}
                     </div>
                     <div>
-                      <h4 className="m-0 text-[15px] font-semibold text-white">
+                      <h3 className="m-0 text-[15px] font-semibold text-white">
                         {t(`feedbacks.reviews.${id}.name`)}
-                      </h4>
+                      </h3>
                       <span className="block text-[12.5px] text-fg-muted">
                         {t(`feedbacks.reviews.${id}.role`)}
                       </span>

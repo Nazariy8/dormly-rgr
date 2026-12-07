@@ -631,7 +631,10 @@ const Chat = ({ user }) => {
                     >
                       <img
                         src={u.avatar || defaultUser}
-                        alt="avatar"
+                        alt={`${u.firstName} ${u.lastName}`}
+                        width="40"
+                        height="40"
+                        loading="lazy"
                         className="h-10 w-10 rounded-full object-cover"
                       />
                       <div className="ml-4 overflow-hidden">
@@ -664,7 +667,10 @@ const Chat = ({ user }) => {
                 >
                   <img
                     src={chat.otherUser.avatar || defaultUser}
-                    alt="avatar"
+                    alt={`${chat.otherUser.firstName} ${chat.otherUser.lastName}`}
+                    width="42"
+                    height="42"
+                    loading="lazy"
                     className="h-[42px] w-[42px] shrink-0 rounded-full object-cover"
                   />
                   <div className="ml-4 grow overflow-hidden">
@@ -714,7 +720,9 @@ const Chat = ({ user }) => {
 
                 <img
                   src={activeChatUser.avatar || defaultUser}
-                  alt="avatar"
+                  alt={`${activeChatUser.firstName} ${activeChatUser.lastName}`}
+                  width="38"
+                  height="38"
                   className="h-[38px] w-[38px] rounded-full object-cover"
                 />
                 <div className="ml-4">
@@ -814,6 +822,8 @@ const Chat = ({ user }) => {
                             <img
                               src={msg.image}
                               alt="attachment"
+                              loading="lazy"
+                              decoding="async"
                               className="mb-2 max-h-[260px] w-full cursor-pointer rounded-lg object-cover"
                               onClick={() => window.open(msg.image, "_blank")}
                             />

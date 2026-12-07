@@ -1,7 +1,13 @@
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import Swiper from "swiper";
-import { Navigation, Pagination, Autoplay, A11y } from "swiper/modules";
+import {
+  Navigation,
+  Pagination,
+  Autoplay,
+  A11y,
+  Keyboard,
+} from "swiper/modules";
 import { Star, Quote, ChevronLeft, ChevronRight } from "./Icons";
 
 import "swiper/css";
@@ -14,7 +20,7 @@ const reviewsData = [
     name: "Олена Коваленко",
     role: "Студентка КПІ",
     avatar:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=160&h=160&fit=crop&crop=face",
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=96&h=96&fit=crop&crop=face&auto=format&q=80",
     rating: 5,
     text: "Знайшла ідеального сусіда за два дні! Сервіс дуже зручний — змогла відфільтрувати за факультетом і звичками. Тепер живемо дружно й без конфліктів.",
   },
@@ -23,7 +29,7 @@ const reviewsData = [
     name: "Андрій Мельник",
     role: "Магістрант КНУ",
     avatar:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160&h=160&fit=crop&crop=face",
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=96&h=96&fit=crop&crop=face&auto=format&q=80",
     rating: 5,
     text: "Переїхав до нового гуртожитку і боявся, що попадеться не той сусід. Завдяки цьому сайту знайшов людину з однаковими інтересами — разом ходимо на тренування.",
   },
@@ -32,7 +38,7 @@ const reviewsData = [
     name: "Софія Ткаченко",
     role: "Студентка Могилянки",
     avatar:
-      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=160&h=160&fit=crop&crop=face",
+      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=96&h=96&fit=crop&crop=face&auto=format&q=80",
     rating: 5,
     text: "Чудова платформа! Можна одразу побачити фото кімнати, прочитати про сусіда й домовитись про графік. Зекономила багато часу й нервів.",
   },
@@ -41,7 +47,7 @@ const reviewsData = [
     name: "Дмитро Савченко",
     role: "Студент ХНУРЕ",
     avatar:
-      "https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=160&h=160&fit=crop&crop=face",
+      "https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=96&h=96&fit=crop&crop=face&auto=format&q=80",
     rating: 5,
     text: "Шукав сусіда, який теж любить тишу й порядок. Сайт допоміг знайти когось з однаковим ритмом життя. Дуже задоволений результатом!",
   },
@@ -50,7 +56,7 @@ const reviewsData = [
     name: "Марія Бондар",
     role: "Студентка ЛНУ",
     avatar:
-      "https://images.unsplash.com/photo-1534528741775-53994a6da1c6?w=160&h=160&fit=crop&crop=face",
+      "https://images.unsplash.com/photo-1534528741775-53994a6da1c6?w=96&h=96&fit=crop&crop=face&auto=format&q=80",
     rating: 5,
     text: "Найкращий сервіс для студентів! Інтерфейс простий і зрозумілий, а спільнота активна. Знайшла сусідку-одногрупницю — тепер разом ходимо на пари.",
   },
@@ -59,7 +65,7 @@ const reviewsData = [
     name: "Олег Гриценко",
     role: "Студент НУЛП",
     avatar:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&h=160&fit=crop&crop=face",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=96&h=96&fit=crop&crop=face&auto=format&q=80",
     rating: 5,
     text: "Прозорі анкети, реальні фото, швидка підтримка. Знайшов сусіда з першого тижня. Рекомендую всім, хто шукає комфортне співжиття.",
   },
@@ -92,14 +98,17 @@ function ReviewCard({ review }) {
         <img
           src={review.avatar}
           alt={review.name}
+          width="44"
+          height="44"
           loading="lazy"
+          decoding="async"
           className="h-11 w-11 rounded-full object-cover ring-1 ring-[#404040]"
         />
         <div className="text-left">
           <p className="text-[15px] font-semibold text-white m-0">
             {review.name}
           </p>
-          <p className="text-xs text-[#666666] m-0">{review.role}</p>
+          <p className="text-xs text-fg-muted m-0">{review.role}</p>
         </div>
       </figcaption>
     </figure>
@@ -114,18 +123,27 @@ export default function Reviews() {
   useEffect(() => {
     if (!swiperElRef.current) return;
 
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     swiperRef.current = new Swiper(swiperElRef.current, {
-      modules: [Navigation, Pagination, Autoplay, A11y],
+      modules: [Navigation, Pagination, Autoplay, A11y, Keyboard],
       slidesPerView: 1,
       spaceBetween: 24,
       loop: true,
       grabCursor: true,
       a11y: true,
-      autoplay: {
-        delay: 3500,
-        disableOnInteraction: false,
-        pauseOnMouseEnter: true,
+      keyboard: {
+        enabled: true,
       },
+      autoplay: prefersReducedMotion
+        ? false
+        : {
+            delay: 3500,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          },
       pagination: {
         el: ".reviews-pagination",
         clickable: true,
@@ -151,7 +169,7 @@ export default function Reviews() {
     });
 
     return () => {
-      swiperRef.current?.destroy();
+      swiperRef.current?.destroy(true, true);
       swiperRef.current = null;
     };
   }, []);

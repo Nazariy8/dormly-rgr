@@ -29,7 +29,7 @@ const label = "mb-1.5 text-[13px] font-medium text-fg-secondary";
 const labelNoMargin = "text-[13px] font-medium text-fg-secondary";
 const input =
   "h-11 w-full rounded-lg border border-line bg-page text-sm font-normal text-white outline-none " +
-  "transition-colors duration-150 placeholder:text-[#525252] focus:border-line-focus";
+  "transition-colors duration-150 placeholder:text-fg-muted focus:border-line-focus";
 const eyeBtn =
   "absolute right-3 top-1/2 flex -translate-y-1/2 cursor-pointer items-center p-1 text-fg-muted " +
   "transition-colors duration-150 hover:text-white";
@@ -195,7 +195,12 @@ function Auth({ goal }) {
 
   return (
     <main className={wrapper}>
-      <Link to="/" className={backBtn} title="На головну">
+      <Link
+        to="/"
+        className={backBtn}
+        title="На головну"
+        aria-label="На головну"
+      >
         <i className="bi bi-arrow-left"></i>
       </Link>
 
@@ -321,6 +326,8 @@ function Auth({ goal }) {
             <img
               src={googleicon}
               alt="Google"
+              width="18"
+              height="18"
               className="mr-2.5 h-[18px] w-[18px]"
             />
             {t("auth.googleBtn")}

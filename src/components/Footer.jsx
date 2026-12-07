@@ -29,7 +29,7 @@ const Footer = () => {
 
           {/* Колонка 2: Платформа */}
           <div className="col-span-6 md:col-span-4 lg:col-span-2 lg:col-start-6">
-            <h4 className={heading}>Платформа</h4>
+            <h2 className={heading}>Платформа</h2>
             <ul className={list}>
               <li>
                 <HashLink smooth to="/#advantage-heading" className={link}>
@@ -46,7 +46,7 @@ const Footer = () => {
 
           {/* Колонка 3: Студентам */}
           <div className="col-span-6 md:col-span-4 lg:col-span-2">
-            <h4 className={heading}>Студентам</h4>
+            <h2 className={heading}>Студентам</h2>
             <ul className={list}>
               <li>
                 <Link to="/test" className={link}>
@@ -68,7 +68,7 @@ const Footer = () => {
 
           {/* Колонка 4: Правила */}
           <div className="col-span-12 md:col-span-4 lg:col-span-3">
-            <h4 className={heading}>Правила</h4>
+            <h2 className={heading}>Правила</h2>
             <ul className={list}>
               <li>
                 <Link to="#" className={link}>

@@ -14,7 +14,7 @@
   /* Текст */
   --text-primary: #ededed;
   --text-secondary: #a1a1a1;
-  --text-muted: #666666;
+  --text-muted: #8a8a8a;
 
   /* Акценти з палітри */
   --accent-purple: #6930c3;
@@ -47,10 +47,20 @@
 @layer base {
   * {
     box-sizing: border-box;
-    font-family: "Montserrat", sans-serif;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 2px;
   }
 }
 body {
   background-color: #0a0a0a;
   color: #ededed;
+  font-family: "Montserrat", sans-serif;
 }
